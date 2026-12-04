@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPOT CHECK · 입지 분석</title>
+  <link rel="stylesheet" href="./styles.css?v=market-evidence">
+  <script type="module" src="./app.js?v=market-evidence"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span>SPOT CHECK</a>
+    <nav aria-label="주 메뉴">
+      <a href="#analysis" id="analysis-link">입지 분석</a>
+      <a href="#reports" id="reports-link">저장한 보고서</a>
+    </nav>
+    <a class="my-chat" href="#analysis" id="my-chat"><span class="person-icon" aria-hidden="true"></span>내 대화</a>
+  </header>
+
+  <main id="analysis" class="chat-page">
+    <header class="chat-heading">
+      <div class="chat-heading-title">
+        <span class="heading-icon" aria-hidden="true">···</span>
+        <div><h1>입지 분석</h1><p>AI와 함께 더 좋은 창업 입지를 찾아보세요.</p></div>
+      </div>
+      <button class="secondary" id="reset-button" type="button" hidden>새 대화</button>
+    </header>
+    <div id="conversation" class="conversation" role="log" aria-label="입지 분석 대화" aria-live="polite">
+      <section id="chat-welcome" class="chat-welcome">
+        <div class="welcome-art" aria-hidden="true">
+          <div class="welcome-bubble"><i></i><i></i><i></i></div>
+          <span class="welcome-spark">✦</span>
+        </div>
+        <h2>어디에서 어떤 가게를 열고 싶으세요?</h2>
+        <p>원하는 조건을 자연어로 입력하면<br>AI가 맞춤형 상권을 분석해드려요.</p>
+        <div class="prompt-chips" aria-label="분석 조건 추가">
+          <button type="button" data-condition="지하철역에서 100m 이내로 찾아주세요."><span aria-hidden="true">▤</span>역 100m 이내 추가</button>
+          <button type="button" data-condition="월세 200만 원 이하로 찾아주세요."><span aria-hidden="true">₩</span>월세 200만 원 이하 추가</button>
+          <button type="button" id="sample-button">수성못 분석 예시 보기</button>
+        </div>
+      </section>
+    </div>
+    <form id="request-form" class="chat-composer">
+      <label class="visually-hidden" for="message">입지 분석 요청</label>
+      <span class="composer-spark" aria-hidden="true">✦</span>
+      <textarea id="message" required maxlength="2000" rows="1" placeholder="희망 지역과 업종을 입력해 주세요."></textarea>
+      <button class="primary" id="analyze-button" aria-label="메시지 보내기"><span aria-hidden="true">➤</span></button>
+    </form>
+  </main>
+
+  <template id="analysis-loading-template">
+    <div class="analysis-loading">
+      <span class="loading-scene" aria-hidden="true">
+        <span class="loading-pin"></span>
+      </span>
+      <span>입지를 찾고 있어요</span>
+    </div>
+  </template>
+
+  <template id="analysis-result-template">
+    <section class="inline-result" aria-label="분석 결과">
+      <ul class="chat-highlights" data-part="highlights"></ul>
+      <details class="result-more" data-part="more">
+        <summary>지도와 후보 상세</summary>
+        <details class="conditions-details" hidden data-part="conditions-panel">
+          <summary>적용한 조건</summary>
+          <dl class="facts" data-part="conditions"></dl>
+        </details>
+        <ul class="warnings" data-part="warnings" hidden></ul>
+        <div class="result-split">
+          <section class="map-panel" data-part="map-panel" aria-label="후보 상권 지도">
+            <div class="map-shell">
+              <div class="candidate-map" data-part="map" aria-label="카카오 지도"></div>
+              <div class="map-note" data-part="map-note" role="status">카카오 지도를 불러오는 중입니다.</div>
+            </div>
+          </section>
+          <section class="chat-candidates" aria-label="창업 후보 상권">
+            <h2 data-part="candidate-title">창업 후보 상권</h2>
+            <p class="empty" data-part="empty-candidates">표시할 후보가 없습니다.</p>
+            <div class="candidate-list" data-part="candidates" tabindex="0" aria-label="후보 상세 목록"></div>
+            <footer class="candidate-actions" data-part="candidate-actions" hidden>
+              <p class="candidate-selection" data-part="candidate-selection"></p>
+              <button class="primary" type="button" data-part="save-report">답사 보고서 저장</button>
+            </footer>
+          </section>
+        </div>
+        <details class="process">
+          <summary>분석 과정 보기</summary>
+          <ol class="timeline" data-part="events"></ol>
+        </details>
+      </details>
+    </section>
+  </template>
+
+  <main id="reports" class="reports-view" hidden>
+    <section class="panel summary">
+      <h1>저장한 보고서</h1>
+      <p id="report-status" role="status"></p>
+      <div id="report-list" class="report-list"></div>
+    </section>
+  </main>
+
+  <dialog id="visit-dialog">
+    <form id="visit-form">
+      <h2 id="visit-heading">답사 보고서 저장</h2>
+      <label for="visit-title">보고서 제목</label>
+      <input id="visit-title" required maxlength="120">
+      <label id="visit-candidate-label" for="visit-candidate" hidden>답사 대상</label>
+      <select id="visit-candidate" hidden></select>
+      <label for="visit-date">답사 날짜</label>
+      <input id="visit-date" type="date" required>
+      <fieldset class="visit-status">
+        <legend>답사 상태</legend>
+        <div class="status-options">
+          <label><input type="radio" name="visit-status" value="scheduled" checked><span>예정</span></label>
+          <label><input type="radio" name="visit-status" value="in_progress"><span>진행 중</span></label>
+          <label><input type="radio" name="visit-status" value="completed"><span>완료</span></label>
+        </div>
+      </fieldset>
+      <label for="visit-memo">전체 메모</label>
+      <textarea id="visit-memo" maxlength="2000" rows="3"></textarea>
+      <section class="listing-notes" aria-labelledby="listing-heading">
+        <h3 id="listing-heading">매물별 기록</h3>
+        <div id="listing-notes"></div>
+        <button class="secondary" type="button" id="listing-add">+ 매물 추가</button>
+      </section>
+      <p id="visit-error" role="status"></p>
+      <div class="button-row">
+        <button class="primary" id="visit-save">저장</button>
+        <button class="secondary" type="button" id="visit-cancel">닫기</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

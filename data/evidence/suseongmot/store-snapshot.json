@@ -1,0 +1,10 @@
+{
+  "source": "https://apis.data.go.kr/B553077/api/open/sdsc2/storeListInRadius",
+  "collected_at_utc": "2026-10-21T06:22:41.299999+00:00",
+  "center_lon": 128.617,
+  "center_lat": 35.828,
+  "radius_m": 1000,
+  "count": 2106,
+  "cafe_count": 95,
+  "file": "data/raw/spots/suseongmot/stores.csv"
+}

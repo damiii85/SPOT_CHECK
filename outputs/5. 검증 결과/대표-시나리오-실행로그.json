@@ -1,0 +1,2391 @@
+{
+  "환경": "FastAPI TestClient · 임시 SQLite · 외부 Tool과 GMS 응답은 모의 데이터",
+  "일자": "2026-11-20",
+  "실행": [
+    {
+      "시나리오": "정상 추천",
+      "요청": "서울 마포구 카페 후보를 찾아줘",
+      "기대": "추천 후보와 계획·Tool 응답·중복 조회 재사용 기록",
+      "HTTP": 200,
+      "처리시간_ms": 31.9,
+      "차이": "없음",
+      "저장 로그 일치": true,
+      "응답": {
+        "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+        "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+        "status": "completed",
+        "message": "1순위 상권로 테스트 장소을 추천드려요. 조회 범위에서 동종 점포 1곳이 확인됐어요. 역 기준 500m 이내 탐색 조건을 충족해요. 기준점 반경 500m에 지하철역 1개(Sample Station)이 확인됐어요. 가장 가까운 역은 Sample Station이고 기준점에서 직선거리 약 0m예요. 버스정류장 수는 확인하지 못했어요. 테스트 장소 기준 반경 1000m를 분석했습니다. 조건을 충족한 후보 1곳을 추천합니다. 점포 수는 소분류 ‘industry’(I21201) 기준으로 집계했어요.",
+        "conditions": {
+          "intent": "recommend",
+          "region": "region",
+          "landmark": "테스트 장소",
+          "industry": "카페",
+          "max_landmark_distance_m": null,
+          "max_station_distance_m": 500,
+          "max_monthly_rent_krw": null,
+          "reference_date": null,
+          "visit_date": null,
+          "prefer_fewer_competitors": null,
+          "allow_adjacent": null,
+          "alternate_regions": null,
+          "max_candidates": null,
+          "facility_categories": null,
+          "clear_conditions": []
+        },
+        "candidates": [
+          {
+            "candidate_id": "landmark:11440:37.500000:126.900000",
+            "name": "테스트 장소",
+            "region_code": "11440",
+            "district_code": "11440",
+            "district_name": "마포구",
+            "lat": 37.5,
+            "lng": 126.9,
+            "competitor_count": 1,
+            "count_scope": "landmark_radius_in_searched_region",
+            "search_radius_m": 1000,
+            "checks": {
+              "station_distance_m": {
+                "actual": 0.0,
+                "limit": 500,
+                "status": "met"
+              }
+            },
+            "outcome": "met",
+            "recommended": true,
+            "rent_input": null,
+            "evidence": {
+              "candidate_source": "example",
+              "market_stats": {
+                "ok": true,
+                "data": {
+                  "metrics": []
+                }
+              },
+              "nearby_stations": {
+                "ok": true,
+                "data": {
+                  "places": [
+                    {
+                      "place_id": "sample",
+                      "name": "Sample Station",
+                      "address": "Sample District",
+                      "lat": 37.5,
+                      "lng": 126.9
+                    }
+                  ]
+                }
+              },
+              "nearby_facilities": {},
+              "accessibility": {
+                "radius_m": 500,
+                "station_names": [
+                  "Sample Station"
+                ],
+                "station_count": 1,
+                "station_has_more": false,
+                "nearest_station": {
+                  "name": "Sample Station",
+                  "distance_m": 0
+                },
+                "bus_stop_count": null
+              }
+            }
+          }
+        ],
+        "warnings": [],
+        "replan": [],
+        "events": [
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 1,
+            "occurred_at": "2026-11-20T05:16:56.103428+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 2,
+            "occurred_at": "2026-11-20T05:16:56.104933+00:00",
+            "type": "decision",
+            "payload": {
+              "stage": "analyze",
+              "intent": "recommend",
+              "reason": "structured_request_analysis",
+              "basis": "location_search"
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 3,
+            "occurred_at": "2026-11-20T05:16:56.104933+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 4,
+            "occurred_at": "2026-11-20T05:16:56.105941+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 5,
+            "occurred_at": "2026-11-20T05:16:56.105941+00:00",
+            "type": "plan_created",
+            "payload": {
+              "steps": {
+                "search_candidates": {
+                  "arguments": {
+                    "region_code": "11440",
+                    "industry_code": "I21201",
+                    "include_store_points": true
+                  }
+                },
+                "get_market_stats": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "region_code": "candidate.district_code"
+                  }
+                },
+                "search_nearby": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "lat": "candidate.lat",
+                    "lng": "candidate.lng"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 6,
+            "occurred_at": "2026-11-20T05:16:56.105941+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 7,
+            "occurred_at": "2026-11-20T05:16:56.105941+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "execute"
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 8,
+            "occurred_at": "2026-11-20T05:16:56.105941+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11440",
+                "industry_code": "I21201",
+                "include_store_points": true
+              }
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 9,
+            "occurred_at": "2026-11-20T05:16:56.105941+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 1
+              }
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 10,
+            "occurred_at": "2026-11-20T05:16:56.105941+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "get_market_stats",
+              "arguments": {
+                "region_code": "11",
+                "include_land_price": true
+              }
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 11,
+            "occurred_at": "2026-11-20T05:16:56.105941+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 500
+              }
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 12,
+            "occurred_at": "2026-11-20T05:16:56.106935+00:00",
+            "type": "tool_reused",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 500
+              }
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 13,
+            "occurred_at": "2026-11-20T05:16:56.106935+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "get_market_stats",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "metrics": 0
+              }
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 14,
+            "occurred_at": "2026-11-20T05:16:56.106935+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_nearby",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "places": 1
+              }
+            }
+          },
+          {
+            "session_id": "a5cd2434-1f4f-4690-9a34-a7399862eef1",
+            "run_id": "30433cb7-f1ac-4891-b603-dba43de8688a",
+            "sequence": 15,
+            "occurred_at": "2026-11-20T05:16:56.106935+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "execute"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "시나리오": "재탐색 후 추천",
+      "요청": "마포구에 카페 후보가 없으면 인접 지역도 찾아줘",
+      "기대": "1회 재탐색 후 후보 발견",
+      "HTTP": 200,
+      "처리시간_ms": 26.3,
+      "차이": "없음",
+      "저장 로그 일치": true,
+      "응답": {
+        "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+        "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+        "status": "completed",
+        "message": "1순위 상권로 sample 인근을 추천드려요. 조회 범위에서 동종 점포 4곳이 확인됐어요. 기준점 반경 500m에 지하철역 1개(Sample Station)이 확인됐어요. 가장 가까운 역은 Sample Station이고 기준점에서 직선거리 약 0m예요. 버스정류장 수는 확인하지 못했어요. 조건을 충족한 후보 1곳을 추천합니다. 점포 수는 소분류 ‘industry’(I21201) 기준으로 집계했어요.",
+        "conditions": {
+          "intent": "recommend",
+          "region": "region",
+          "landmark": null,
+          "industry": "카페",
+          "max_landmark_distance_m": null,
+          "max_station_distance_m": null,
+          "max_monthly_rent_krw": null,
+          "reference_date": null,
+          "visit_date": null,
+          "prefer_fewer_competitors": null,
+          "allow_adjacent": true,
+          "alternate_regions": null,
+          "max_candidates": null,
+          "facility_categories": null,
+          "clear_conditions": []
+        },
+        "candidates": [
+          {
+            "candidate_id": "station:sample",
+            "district_code": "11440",
+            "name": "sample",
+            "lat": 37.5,
+            "lng": 126.9,
+            "competitor_count": 4,
+            "store_points": [
+              {
+                "lat": 37.5,
+                "lng": 126.9
+              },
+              {
+                "lat": 37.51,
+                "lng": 126.9
+              }
+            ],
+            "checks": {},
+            "outcome": "met",
+            "recommended": true,
+            "rent_input": null,
+            "evidence": {
+              "candidate_source": "example",
+              "market_stats": {
+                "ok": true,
+                "data": {
+                  "metrics": []
+                }
+              },
+              "nearby_stations": {
+                "ok": true,
+                "data": {
+                  "places": [
+                    {
+                      "place_id": "sample",
+                      "name": "Sample Station",
+                      "address": "Sample District",
+                      "lat": 37.5,
+                      "lng": 126.9
+                    }
+                  ]
+                }
+              },
+              "nearby_facilities": {},
+              "accessibility": {
+                "radius_m": 500,
+                "station_names": [
+                  "Sample Station"
+                ],
+                "station_count": 1,
+                "station_has_more": false,
+                "nearest_station": {
+                  "name": "Sample Station",
+                  "distance_m": 0
+                },
+                "bus_stop_count": null
+              }
+            }
+          }
+        ],
+        "warnings": [],
+        "replan": [
+          {
+            "round": 1,
+            "region_code": "11410",
+            "reason": "no_matching_candidate",
+            "stop_reason": "match_found"
+          }
+        ],
+        "events": [
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 1,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 2,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "decision",
+            "payload": {
+              "stage": "analyze",
+              "intent": "recommend",
+              "reason": "structured_request_analysis",
+              "basis": "location_search"
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 3,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 4,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 5,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "plan_created",
+            "payload": {
+              "steps": {
+                "search_candidates": {
+                  "arguments": {
+                    "region_code": "11440",
+                    "industry_code": "I21201"
+                  }
+                },
+                "get_market_stats": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "region_code": "candidate.district_code"
+                  }
+                },
+                "search_nearby": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "lat": "candidate.lat",
+                    "lng": "candidate.lng"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 6,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 7,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "execute"
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 8,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11440",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 9,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 0
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 10,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "replan",
+            "payload": {
+              "round": 1,
+              "region_code": "11410",
+              "reason": "no_matching_candidate",
+              "next_tool": "search_candidates",
+              "arguments": {
+                "region_code": "11410",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 11,
+            "occurred_at": "2026-11-20T05:16:56.166859+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11410",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 12,
+            "occurred_at": "2026-11-20T05:16:56.168362+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 1
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 13,
+            "occurred_at": "2026-11-20T05:16:56.168362+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "get_market_stats",
+              "arguments": {
+                "region_code": "11",
+                "include_land_price": true
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 14,
+            "occurred_at": "2026-11-20T05:16:56.168362+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 1000
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 15,
+            "occurred_at": "2026-11-20T05:16:56.168362+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 500
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 16,
+            "occurred_at": "2026-11-20T05:16:56.168362+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "get_market_stats",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "metrics": 0
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 17,
+            "occurred_at": "2026-11-20T05:16:56.168362+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_nearby",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "places": 1
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 18,
+            "occurred_at": "2026-11-20T05:16:56.168362+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_nearby",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "places": 1
+              }
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 19,
+            "occurred_at": "2026-11-20T05:16:56.168362+00:00",
+            "type": "replan_finished",
+            "payload": {
+              "reason": "match_found"
+            }
+          },
+          {
+            "session_id": "6f5f77a9-c6c7-40f7-bbf5-871e77aed724",
+            "run_id": "0f8cf70a-1ef7-4ef5-ac63-d701f7e45eb9",
+            "sequence": 20,
+            "occurred_at": "2026-11-20T05:16:56.168362+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "execute"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "시나리오": "재탐색 상한",
+      "요청": "마포구에서 카페가 없으면 인접 지역도 찾아줘",
+      "기대": "3회에서 중단하고 사유 안내",
+      "HTTP": 200,
+      "처리시간_ms": 28.3,
+      "차이": "없음",
+      "저장 로그 일치": true,
+      "응답": {
+        "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+        "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+        "status": "partial",
+        "message": "조회 범위에서 조건 충족이 확인된 후보가 없습니다. 점포 수는 소분류 ‘industry’(I21201) 기준으로 집계했어요.",
+        "conditions": {
+          "intent": "recommend",
+          "region": "region",
+          "landmark": null,
+          "industry": "카페",
+          "max_landmark_distance_m": null,
+          "max_station_distance_m": null,
+          "max_monthly_rent_krw": null,
+          "reference_date": null,
+          "visit_date": null,
+          "prefer_fewer_competitors": null,
+          "allow_adjacent": true,
+          "alternate_regions": null,
+          "max_candidates": null,
+          "facility_categories": null,
+          "clear_conditions": []
+        },
+        "candidates": [],
+        "warnings": [
+          "대체 지역 탐색을 종료했습니다. 최대 3회에 도달했습니다."
+        ],
+        "replan": [
+          {
+            "round": 1,
+            "region_code": "11410",
+            "reason": "no_matching_candidate"
+          },
+          {
+            "round": 2,
+            "region_code": "11560",
+            "reason": "no_matching_candidate"
+          },
+          {
+            "round": 3,
+            "region_code": "11380",
+            "reason": "no_matching_candidate",
+            "stop_reason": "limit_reached"
+          }
+        ],
+        "events": [
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 1,
+            "occurred_at": "2026-11-20T05:16:56.224920+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 2,
+            "occurred_at": "2026-11-20T05:16:56.224920+00:00",
+            "type": "decision",
+            "payload": {
+              "stage": "analyze",
+              "intent": "recommend",
+              "reason": "structured_request_analysis",
+              "basis": "location_search"
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 3,
+            "occurred_at": "2026-11-20T05:16:56.224920+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 4,
+            "occurred_at": "2026-11-20T05:16:56.224920+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 5,
+            "occurred_at": "2026-11-20T05:16:56.224920+00:00",
+            "type": "plan_created",
+            "payload": {
+              "steps": {
+                "search_candidates": {
+                  "arguments": {
+                    "region_code": "11440",
+                    "industry_code": "I21201"
+                  }
+                },
+                "get_market_stats": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "region_code": "candidate.district_code"
+                  }
+                },
+                "search_nearby": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "lat": "candidate.lat",
+                    "lng": "candidate.lng"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 6,
+            "occurred_at": "2026-11-20T05:16:56.224920+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 7,
+            "occurred_at": "2026-11-20T05:16:56.224920+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "execute"
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 8,
+            "occurred_at": "2026-11-20T05:16:56.224920+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11440",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 9,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 0
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 10,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "replan",
+            "payload": {
+              "round": 1,
+              "region_code": "11410",
+              "reason": "no_matching_candidate",
+              "next_tool": "search_candidates",
+              "arguments": {
+                "region_code": "11410",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 11,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11410",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 12,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 0
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 13,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "replan",
+            "payload": {
+              "round": 2,
+              "region_code": "11560",
+              "reason": "no_matching_candidate",
+              "next_tool": "search_candidates",
+              "arguments": {
+                "region_code": "11560",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 14,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11560",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 15,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 0
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 16,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "replan",
+            "payload": {
+              "round": 3,
+              "region_code": "11380",
+              "reason": "no_matching_candidate",
+              "next_tool": "search_candidates",
+              "arguments": {
+                "region_code": "11380",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 17,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11380",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 18,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 0
+              }
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 19,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "replan_finished",
+            "payload": {
+              "reason": "limit_reached"
+            }
+          },
+          {
+            "session_id": "e14002ba-cb4a-41a4-b258-3915ca003683",
+            "run_id": "50a712c1-e544-47db-a21d-9753aa288884",
+            "sequence": 20,
+            "occurred_at": "2026-11-20T05:16:56.225927+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "execute"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "시나리오": "독립 Tool 실패",
+      "요청": "마포구 카페 후보와 주변 역을 찾아줘",
+      "기대": "통계 조회 실패 후에도 역 조회와 추천을 계속",
+      "HTTP": 200,
+      "처리시간_ms": 27.1,
+      "차이": "없음",
+      "저장 로그 일치": true,
+      "응답": {
+        "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+        "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+        "status": "partial",
+        "message": "1순위 상권로 sample 인근을 추천드려요. 조회 범위에서 동종 점포 4곳이 확인됐어요. 기준점 반경 500m에 지하철역 1개(Sample Station)이 확인됐어요. 가장 가까운 역은 Sample Station이고 기준점에서 직선거리 약 0m예요. 버스정류장 수는 확인하지 못했어요. 조건을 충족한 후보 1곳을 추천합니다. 점포 수는 소분류 ‘industry’(I21201) 기준으로 집계했어요.",
+        "conditions": {
+          "intent": "recommend",
+          "region": "region",
+          "landmark": null,
+          "industry": "카페",
+          "max_landmark_distance_m": null,
+          "max_station_distance_m": null,
+          "max_monthly_rent_krw": null,
+          "reference_date": null,
+          "visit_date": null,
+          "prefer_fewer_competitors": null,
+          "allow_adjacent": null,
+          "alternate_regions": null,
+          "max_candidates": null,
+          "facility_categories": null,
+          "clear_conditions": []
+        },
+        "candidates": [
+          {
+            "candidate_id": "station:sample",
+            "district_code": "11440",
+            "name": "sample",
+            "lat": 37.5,
+            "lng": 126.9,
+            "competitor_count": 4,
+            "store_points": [
+              {
+                "lat": 37.5,
+                "lng": 126.9
+              },
+              {
+                "lat": 37.51,
+                "lng": 126.9
+              }
+            ],
+            "checks": {},
+            "outcome": "met",
+            "recommended": true,
+            "rent_input": null,
+            "evidence": {
+              "candidate_source": "example",
+              "market_stats": {
+                "ok": false,
+                "error": {
+                  "code": "TIMEOUT"
+                }
+              },
+              "nearby_stations": {
+                "ok": true,
+                "data": {
+                  "places": [
+                    {
+                      "place_id": "sample",
+                      "name": "Sample Station",
+                      "address": "Sample District",
+                      "lat": 37.5,
+                      "lng": 126.9
+                    }
+                  ]
+                }
+              },
+              "nearby_facilities": {},
+              "accessibility": {
+                "radius_m": 500,
+                "station_names": [
+                  "Sample Station"
+                ],
+                "station_count": 1,
+                "station_has_more": false,
+                "nearest_station": {
+                  "name": "Sample Station",
+                  "distance_m": 0
+                },
+                "bus_stop_count": null
+              }
+            }
+          }
+        ],
+        "warnings": [
+          "TIMEOUT"
+        ],
+        "replan": [],
+        "events": [
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 1,
+            "occurred_at": "2026-11-20T05:16:56.285697+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 2,
+            "occurred_at": "2026-11-20T05:16:56.285697+00:00",
+            "type": "decision",
+            "payload": {
+              "stage": "analyze",
+              "intent": "recommend",
+              "reason": "structured_request_analysis",
+              "basis": "location_search"
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 3,
+            "occurred_at": "2026-11-20T05:16:56.285697+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 4,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 5,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "plan_created",
+            "payload": {
+              "steps": {
+                "search_candidates": {
+                  "arguments": {
+                    "region_code": "11440",
+                    "industry_code": "I21201"
+                  }
+                },
+                "get_market_stats": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "region_code": "candidate.district_code"
+                  }
+                },
+                "search_nearby": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "lat": "candidate.lat",
+                    "lng": "candidate.lng"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 6,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 7,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "execute"
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 8,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11440",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 9,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 1
+              }
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 10,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "get_market_stats",
+              "arguments": {
+                "region_code": "11",
+                "include_land_price": true
+              }
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 11,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 1000
+              }
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 12,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 500
+              }
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 13,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "get_market_stats",
+              "ok": false,
+              "code": "TIMEOUT",
+              "duration_ms": 0,
+              "result": {
+                "code": "TIMEOUT"
+              }
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 14,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_nearby",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "places": 1
+              }
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 15,
+            "occurred_at": "2026-11-20T05:16:56.286201+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_nearby",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "places": 1
+              }
+            }
+          },
+          {
+            "session_id": "488864a5-de96-410d-bbfa-bc1aca6c191f",
+            "run_id": "00371bf1-03f0-48ef-9123-7242d3cd35ed",
+            "sequence": 16,
+            "occurred_at": "2026-11-20T05:16:56.287205+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "execute"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "시나리오": "Tool 불필요",
+      "요청": "어떻게 사용하나요?",
+      "기대": "사용법 응답, Tool 호출 없음",
+      "HTTP": 200,
+      "처리시간_ms": 25.3,
+      "차이": "없음",
+      "저장 로그 일치": true,
+      "응답": {
+        "session_id": "53b2894a-50ee-4e12-bacf-c0ed2f6e0d83",
+        "run_id": "034113bf-ae80-4b33-a10f-cf6542a0085c",
+        "status": "completed",
+        "message": "창업 희망 지역과 업종을 알려 주세요. 월세 상한이나 역 거리 조건도 지정할 수 있습니다.",
+        "conditions": null,
+        "candidates": [],
+        "warnings": [],
+        "replan": [],
+        "events": [
+          {
+            "session_id": "53b2894a-50ee-4e12-bacf-c0ed2f6e0d83",
+            "run_id": "034113bf-ae80-4b33-a10f-cf6542a0085c",
+            "sequence": 1,
+            "occurred_at": "2026-11-20T05:16:56.350566+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "53b2894a-50ee-4e12-bacf-c0ed2f6e0d83",
+            "run_id": "034113bf-ae80-4b33-a10f-cf6542a0085c",
+            "sequence": 2,
+            "occurred_at": "2026-11-20T05:16:56.350566+00:00",
+            "type": "decision",
+            "payload": {
+              "stage": "analyze",
+              "intent": "help",
+              "reason": "structured_request_analysis",
+              "basis": "usage_question"
+            }
+          },
+          {
+            "session_id": "53b2894a-50ee-4e12-bacf-c0ed2f6e0d83",
+            "run_id": "034113bf-ae80-4b33-a10f-cf6542a0085c",
+            "sequence": 3,
+            "occurred_at": "2026-11-20T05:16:56.350566+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "analyze"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "시나리오": "추천 제외",
+      "요청": "입력한 월세를 반영해서 다시 분석해줘",
+      "기대": "월세 초과 후보에 제외 사유 노출",
+      "HTTP": 200,
+      "처리시간_ms": 25.4,
+      "차이": "없음",
+      "저장 로그 일치": true,
+      "응답": {
+        "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+        "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+        "status": "completed",
+        "message": "조회 범위에서 조건 충족이 확인된 후보가 없습니다. 점포 수는 소분류 ‘industry’(I21201) 기준으로 집계했어요.",
+        "conditions": {
+          "intent": "recommend",
+          "region": "region",
+          "landmark": null,
+          "industry": "카페",
+          "max_landmark_distance_m": null,
+          "max_station_distance_m": 100,
+          "max_monthly_rent_krw": 2000000,
+          "reference_date": null,
+          "visit_date": null,
+          "prefer_fewer_competitors": null,
+          "allow_adjacent": null,
+          "alternate_regions": null,
+          "max_candidates": null,
+          "facility_categories": null,
+          "clear_conditions": []
+        },
+        "candidates": [
+          {
+            "candidate_id": "station:sample",
+            "name": "Sample Station",
+            "region_code": "11440",
+            "district_code": "11440",
+            "district_name": "",
+            "lat": 37.5,
+            "lng": 126.9,
+            "competitor_count": 1,
+            "count_scope": "station_radius_in_searched_region",
+            "search_radius_m": 100,
+            "checks": {
+              "station_distance_m": {
+                "actual": 0.0,
+                "limit": 100,
+                "status": "met"
+              },
+              "monthly_rent_krw": {
+                "actual": 2500000,
+                "limit": 2000000,
+                "status": "not_met"
+              }
+            },
+            "outcome": "not_met",
+            "recommended": false,
+            "rent_input": {
+              "candidate_id": "station:sample",
+              "listing_reference": "검증용 매물",
+              "monthly_rent_krw": 2500000,
+              "checked_on": "2026-11-20"
+            },
+            "evidence": {
+              "candidate_source": "example",
+              "market_stats": {
+                "ok": true,
+                "data": {
+                  "metrics": []
+                }
+              },
+              "nearby_stations": {
+                "ok": true,
+                "data": {
+                  "places": [
+                    {
+                      "place_id": "sample",
+                      "name": "Sample Station",
+                      "address": "Sample District",
+                      "lat": 37.5,
+                      "lng": 126.9
+                    }
+                  ],
+                  "has_more": false
+                }
+              },
+              "nearby_facilities": {},
+              "accessibility": {
+                "radius_m": 500,
+                "station_names": [
+                  "Sample Station"
+                ],
+                "station_count": 1,
+                "station_has_more": false,
+                "nearest_station": {
+                  "name": "Sample Station",
+                  "distance_m": 0
+                },
+                "bus_stop_count": null
+              }
+            },
+            "exclusion_reason": "CONSTRAINT_NOT_MET",
+            "failed_constraints": [
+              "monthly_rent_krw"
+            ]
+          }
+        ],
+        "warnings": [],
+        "replan": [],
+        "events": [
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 1,
+            "occurred_at": "2026-11-20T05:16:56.430641+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 2,
+            "occurred_at": "2026-11-20T05:16:56.430641+00:00",
+            "type": "decision",
+            "payload": {
+              "stage": "analyze",
+              "intent": "recommend",
+              "reason": "structured_request_analysis",
+              "basis": "condition_update"
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 3,
+            "occurred_at": "2026-11-20T05:16:56.430641+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 4,
+            "occurred_at": "2026-11-20T05:16:56.430641+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 5,
+            "occurred_at": "2026-11-20T05:16:56.430641+00:00",
+            "type": "plan_created",
+            "payload": {
+              "steps": {
+                "search_candidates": {
+                  "arguments": {
+                    "region_code": "11440",
+                    "industry_code": "I21201",
+                    "include_store_points": true
+                  }
+                },
+                "get_market_stats": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "region_code": "candidate.district_code"
+                  }
+                },
+                "search_nearby": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "lat": "candidate.lat",
+                    "lng": "candidate.lng"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 6,
+            "occurred_at": "2026-11-20T05:16:56.430641+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 7,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "execute"
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 8,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11440",
+                "industry_code": "I21201",
+                "include_store_points": true
+              }
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 9,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 1
+              }
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 10,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 1500
+              }
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 11,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_nearby",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "places": 1
+              }
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 12,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "get_market_stats",
+              "arguments": {
+                "region_code": "11",
+                "include_land_price": true
+              }
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 13,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 500
+              }
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 14,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "get_market_stats",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "metrics": 0
+              }
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 15,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_nearby",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "places": 1
+              }
+            }
+          },
+          {
+            "session_id": "83de6f81-93b9-45b9-a37e-2fafc822edbd",
+            "run_id": "5e8bc48e-a036-4304-baad-71a3050f0daa",
+            "sequence": 16,
+            "occurred_at": "2026-11-20T05:16:56.431646+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "execute"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "시나리오": "키 누락",
+      "요청": "상권 후보를 찾아줘",
+      "기대": "오류 응답 대신 키 설정 안내와 경고 반환",
+      "HTTP": 200,
+      "처리시간_ms": 25.7,
+      "차이": "없음",
+      "저장 로그 일치": true,
+      "응답": {
+        "session_id": "53e9f7fe-d6d3-4475-8f9c-ec1b33e036eb",
+        "run_id": "63c4f216-4069-4c2a-9ad3-bcb1dc6e3508",
+        "status": "partial",
+        "message": "지역·업종 조회 서비스 설정을 확인해 주세요.",
+        "conditions": {
+          "intent": "recommend",
+          "region": "region",
+          "landmark": null,
+          "industry": "industry",
+          "max_landmark_distance_m": null,
+          "max_station_distance_m": 500,
+          "max_monthly_rent_krw": 2000000,
+          "reference_date": null,
+          "visit_date": null,
+          "prefer_fewer_competitors": null,
+          "allow_adjacent": null,
+          "alternate_regions": null,
+          "max_candidates": null,
+          "facility_categories": null,
+          "clear_conditions": []
+        },
+        "candidates": [],
+        "warnings": [
+          "MISSING_API_KEY"
+        ],
+        "replan": [],
+        "events": [
+          {
+            "session_id": "53e9f7fe-d6d3-4475-8f9c-ec1b33e036eb",
+            "run_id": "63c4f216-4069-4c2a-9ad3-bcb1dc6e3508",
+            "sequence": 1,
+            "occurred_at": "2026-11-20T05:16:56.487234+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "53e9f7fe-d6d3-4475-8f9c-ec1b33e036eb",
+            "run_id": "63c4f216-4069-4c2a-9ad3-bcb1dc6e3508",
+            "sequence": 2,
+            "occurred_at": "2026-11-20T05:16:56.487234+00:00",
+            "type": "decision",
+            "payload": {
+              "stage": "analyze",
+              "intent": "recommend",
+              "reason": "structured_request_analysis",
+              "basis": "location_search"
+            }
+          },
+          {
+            "session_id": "53e9f7fe-d6d3-4475-8f9c-ec1b33e036eb",
+            "run_id": "63c4f216-4069-4c2a-9ad3-bcb1dc6e3508",
+            "sequence": 3,
+            "occurred_at": "2026-11-20T05:16:56.487234+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "53e9f7fe-d6d3-4475-8f9c-ec1b33e036eb",
+            "run_id": "63c4f216-4069-4c2a-9ad3-bcb1dc6e3508",
+            "sequence": 4,
+            "occurred_at": "2026-11-20T05:16:56.487234+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "53e9f7fe-d6d3-4475-8f9c-ec1b33e036eb",
+            "run_id": "63c4f216-4069-4c2a-9ad3-bcb1dc6e3508",
+            "sequence": 5,
+            "occurred_at": "2026-11-20T05:16:56.487234+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "resolve"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "시나리오": "재탐색 중 Tool 재사용",
+      "요청": "예산 조건을 유지하고 대안 지역도 분석해줘",
+      "기대": "같은 시도 통계를 다시 호출하지 않음",
+      "HTTP": 200,
+      "처리시간_ms": 26.6,
+      "차이": "없음",
+      "저장 로그 일치": true,
+      "응답": {
+        "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+        "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+        "status": "partial",
+        "message": "우선 답사 후보로 sample 인근을 추천드려요. 비교한 후보는 sample입니다. 조회 범위에서 동종 점포 4곳이 확인됐어요. 기준점 반경 500m에 지하철역 1개(Sample Station)이 확인됐어요. 가장 가까운 역은 Sample Station이고 기준점에서 직선거리 약 0m예요. 버스정류장 수는 확인하지 못했어요. 예산 충족 여부는 개별 매물 월세를 확인해야 해요. 개별 월세 확인이 필요한 답사 후보 2곳을 찾았습니다. 점포 수는 소분류 ‘industry’(I21201) 기준으로 집계했어요.",
+        "conditions": {
+          "intent": "recommend",
+          "region": "region",
+          "landmark": null,
+          "industry": "카페",
+          "max_landmark_distance_m": null,
+          "max_station_distance_m": null,
+          "max_monthly_rent_krw": 2000000,
+          "reference_date": null,
+          "visit_date": null,
+          "prefer_fewer_competitors": null,
+          "allow_adjacent": null,
+          "alternate_regions": [
+            "대안"
+          ],
+          "max_candidates": null,
+          "facility_categories": null,
+          "clear_conditions": []
+        },
+        "candidates": [
+          {
+            "candidate_id": "station:sample",
+            "district_code": "11440",
+            "name": "sample",
+            "lat": 37.5,
+            "lng": 126.9,
+            "competitor_count": 4,
+            "store_points": [
+              {
+                "lat": 37.5,
+                "lng": 126.9
+              },
+              {
+                "lat": 37.51,
+                "lng": 126.9
+              }
+            ],
+            "checks": {
+              "monthly_rent_krw": {
+                "actual": null,
+                "limit": 2000000,
+                "status": "needs_verification"
+              }
+            },
+            "outcome": "needs_verification",
+            "recommended": false,
+            "rent_input": null,
+            "evidence": {
+              "candidate_source": "example",
+              "market_stats": {
+                "ok": true,
+                "data": {
+                  "metrics": []
+                }
+              },
+              "nearby_stations": {
+                "ok": true,
+                "data": {
+                  "places": [
+                    {
+                      "place_id": "sample",
+                      "name": "Sample Station",
+                      "address": "Sample District",
+                      "lat": 37.5,
+                      "lng": 126.9
+                    }
+                  ]
+                }
+              },
+              "nearby_facilities": {},
+              "accessibility": {
+                "radius_m": 500,
+                "station_names": [
+                  "Sample Station"
+                ],
+                "station_count": 1,
+                "station_has_more": false,
+                "nearest_station": {
+                  "name": "Sample Station",
+                  "distance_m": 0
+                },
+                "bus_stop_count": null
+              }
+            }
+          },
+          {
+            "candidate_id": "alternate",
+            "district_code": "11410",
+            "name": "sample",
+            "lat": 37.5,
+            "lng": 126.9,
+            "competitor_count": 4,
+            "store_points": [
+              {
+                "lat": 37.5,
+                "lng": 126.9
+              },
+              {
+                "lat": 37.51,
+                "lng": 126.9
+              }
+            ],
+            "checks": {
+              "monthly_rent_krw": {
+                "actual": null,
+                "limit": 2000000,
+                "status": "needs_verification"
+              }
+            },
+            "outcome": "needs_verification",
+            "recommended": false,
+            "rent_input": null,
+            "evidence": {
+              "candidate_source": "fixture",
+              "market_stats": {
+                "ok": true,
+                "data": {
+                  "metrics": []
+                }
+              },
+              "nearby_stations": {
+                "ok": true,
+                "data": {
+                  "places": [
+                    {
+                      "place_id": "sample",
+                      "name": "Sample Station",
+                      "address": "Sample District",
+                      "lat": 37.5,
+                      "lng": 126.9
+                    }
+                  ]
+                }
+              },
+              "nearby_facilities": {},
+              "accessibility": {
+                "radius_m": 500,
+                "station_names": [
+                  "Sample Station"
+                ],
+                "station_count": 1,
+                "station_has_more": false,
+                "nearest_station": {
+                  "name": "Sample Station",
+                  "distance_m": 0
+                },
+                "bus_stop_count": null
+              }
+            }
+          }
+        ],
+        "warnings": [
+          "대체 지역 탐색을 종료했습니다. 추가 조회 가능 범위를 확인해 주세요.",
+          "개별 월세를 확인해야 예산 충족 여부를 판단할 수 있습니다."
+        ],
+        "replan": [
+          {
+            "round": 1,
+            "region_code": "11410",
+            "reason": "no_matching_candidate",
+            "stop_reason": "regions_exhausted"
+          }
+        ],
+        "events": [
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 1,
+            "occurred_at": "2026-11-20T05:16:56.547359+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 2,
+            "occurred_at": "2026-11-20T05:16:56.547359+00:00",
+            "type": "decision",
+            "payload": {
+              "stage": "analyze",
+              "intent": "recommend",
+              "reason": "structured_request_analysis",
+              "basis": "location_search"
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 3,
+            "occurred_at": "2026-11-20T05:16:56.547359+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "analyze"
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 4,
+            "occurred_at": "2026-11-20T05:16:56.547359+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 5,
+            "occurred_at": "2026-11-20T05:16:56.547359+00:00",
+            "type": "plan_created",
+            "payload": {
+              "steps": {
+                "search_candidates": {
+                  "arguments": {
+                    "region_code": "11440",
+                    "industry_code": "I21201"
+                  }
+                },
+                "get_market_stats": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "region_code": "candidate.district_code"
+                  }
+                },
+                "search_nearby": {
+                  "after": [
+                    "search_candidates"
+                  ],
+                  "from_result": {
+                    "lat": "candidate.lat",
+                    "lng": "candidate.lng"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 6,
+            "occurred_at": "2026-11-20T05:16:56.547359+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "resolve"
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 7,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "stage_started",
+            "payload": {
+              "stage": "execute"
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 8,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11440",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 9,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 1
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 10,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "get_market_stats",
+              "arguments": {
+                "region_code": "11",
+                "include_land_price": true
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 11,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 1000
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 12,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 500
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 13,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "get_market_stats",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "metrics": 0
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 14,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_nearby",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "places": 1
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 15,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_nearby",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "places": 1
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 16,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "replan",
+            "payload": {
+              "round": 1,
+              "region_code": "11410",
+              "reason": "no_matching_candidate",
+              "next_tool": "search_candidates",
+              "arguments": {
+                "region_code": "11410",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 17,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_started",
+            "payload": {
+              "tool": "search_candidates",
+              "arguments": {
+                "region_code": "11410",
+                "industry_code": "I21201"
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 18,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_finished",
+            "payload": {
+              "tool": "search_candidates",
+              "ok": true,
+              "code": null,
+              "duration_ms": 0,
+              "result": {
+                "candidates": 1
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 19,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_reused",
+            "payload": {
+              "tool": "get_market_stats",
+              "arguments": {
+                "region_code": "11",
+                "include_land_price": true
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 20,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_reused",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 1000
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 21,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "tool_reused",
+            "payload": {
+              "tool": "search_nearby",
+              "arguments": {
+                "lat": 37.5,
+                "lng": 126.9,
+                "category": "SW8",
+                "radius_m": 500
+              }
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 22,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "replan_finished",
+            "payload": {
+              "reason": "regions_exhausted"
+            }
+          },
+          {
+            "session_id": "25983fe1-cc99-4a98-9c1a-22dddc8d5239",
+            "run_id": "5d3adf4e-a212-4ac2-b182-cc8974310212",
+            "sequence": 23,
+            "occurred_at": "2026-11-20T05:16:56.548359+00:00",
+            "type": "stage_finished",
+            "payload": {
+              "stage": "execute"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
